@@ -393,9 +393,9 @@ function Documento({ inf, calc, hallazgos, foco, editable }: { inf: Informe; cal
       {/* Portada */}
       <section className="relative overflow-hidden rounded-[1.3rem] bg-petrol px-8 py-10 text-white md:px-10 md:py-12">
         <div className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-hivis/15 blur-2xl" />
-        <img src="/marca/logo-blanco.png" alt="" className="pointer-events-none absolute -right-10 -bottom-12 h-64 w-auto opacity-[0.09]" />
+        <img src={`${import.meta.env.BASE_URL}marca/logo-blanco.png`} alt="" className="pointer-events-none absolute -right-10 -bottom-12 h-64 w-auto opacity-[0.09]" />
         <div className="relative">
-          <div className="flex items-center gap-3"><img src="/marca/logo-blanco.png" alt="" className="h-10 w-auto" /><span className="text-[13px] font-medium text-hivis">Efectuando Procesos HSEQ</span></div>
+          <div className="flex items-center gap-3"><img src={`${import.meta.env.BASE_URL}marca/logo-blanco.png`} alt="" className="h-10 w-auto" /><span className="text-[13px] font-medium text-hivis">Efectuando Procesos HSEQ</span></div>
           <div className="mt-6 font-display text-[40px] leading-[0.95] font-semibold md:text-[48px]">
             Informe mensual
             <br />

@@ -46,7 +46,7 @@ export const puedeVer = (rol: Rol, item: Item) => item.roles === 'todos' || item
 function Marca() {
   return (
     <div className="flex items-center gap-3.5 px-2">
-      <img src="/marca/logo-blanco.png" alt="Efectuando Procesos HSEQ" className="h-11 w-auto drop-shadow-[0_6px_18px_rgba(245,166,35,.25)]" />
+      <img src={`${import.meta.env.BASE_URL}marca/logo-blanco.png`} alt="Efectuando Procesos HSEQ" className="h-11 w-auto drop-shadow-[0_6px_18px_rgba(245,166,35,.25)]" />
       <div className="leading-tight">
         <div className="font-display text-[20px] font-semibold text-white">Efectuando</div>
         <div className="text-[11.5px] tracking-[0.02em] text-white/55">Procesos HSEQ</div>
