@@ -1,0 +1,228 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+/* Identidad de Efectuando Procesos HSEQ (tomada de efectuandoprocesoshseq.com):
+   Clash Display para titulares y cifras, Plus Jakarta Sans para el texto. */
+@font-face {
+  font-family: 'Clash Display';
+  src: url('./fuentes/ClashDisplay-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Clash Display';
+  src: url('./fuentes/ClashDisplay-Medium.woff2') format('woff2');
+  font-weight: 500 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Clash Display';
+  src: url('./fuentes/ClashDisplay-Semibold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Clash Display', 'Plus Jakarta Sans Variable', 'Segoe UI', sans-serif;
+
+  /* Marino de marca y sus tonos */
+  --color-ink: #071a45;
+  --color-ink-soft: #4a5670;
+  --color-ink-mute: #8790a6;
+  --color-canvas: #eef0f4;
+  --color-paper: #fafbfc;
+  --color-petrol: #071a45; /* marino 900: fondos de autoridad */
+  --color-petrol-2: #0b2160; /* marino 800: bloques de contraste */
+  --color-petrol-3: #2b6d9f; /* azul 600: enlaces y acentos sobre claro */
+  --color-mint: #4fa3ce; /* azul 400: destellos sobre marino */
+  --color-hivis: #f5a623; /* ámbar del casco */
+  --color-naranja: #f07a1e; /* naranja de la ficha: acción principal */
+  --color-ok: #1f8f62;
+  --color-warn: #d98a00;
+  --color-bad: #c8372b;
+  --color-line: #e2e5ec;
+
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans;
+    /* Luz de marca muy suave: azul arriba a la derecha, ámbar abajo */
+    background-image:
+      radial-gradient(1100px 620px at 92% -8%, rgb(79 163 206 / 0.16), transparent 60%),
+      radial-gradient(900px 520px at 30% 110%, rgb(245 166 35 / 0.08), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-hivis) 45%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-hivis);
+    outline-offset: 2px;
+    border-radius: 10px;
+  }
+}
+
+@layer components {
+  /* Doble bisel: carcasa exterior + núcleo interior */
+  .shell {
+    @apply rounded-[1.75rem] p-1.5 bg-white/45;
+    box-shadow:
+      0 0 0 1px rgb(16 36 42 / 0.06),
+      0 24px 48px -28px rgb(12 42 48 / 0.28);
+  }
+  .core {
+    @apply rounded-[calc(1.75rem-0.375rem)] bg-paper;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      0 0 0 1px rgb(16 36 42 / 0.05);
+  }
+  .shell-dark {
+    @apply rounded-[1.75rem] p-1.5 bg-white/[0.04];
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07);
+  }
+  .core-dark {
+    @apply rounded-[calc(1.75rem-0.375rem)] bg-petrol-2;
+    background-image: radial-gradient(120% 90% at 100% 0%, rgb(79 163 206 / 0.18), transparent 55%), linear-gradient(165deg, #0d2668 0%, #071a45 70%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.07),
+      0 0 0 1px rgb(255 255 255 / 0.04);
+  }
+  .field {
+    @apply w-full rounded-2xl bg-canvas/60 px-4 py-3 text-[15px] outline-none transition-all duration-300;
+    box-shadow: inset 0 0 0 1px rgb(16 36 42 / 0.08);
+    transition-timing-function: var(--ease-spring);
+  }
+  .field:focus {
+    @apply bg-white;
+    box-shadow:
+      inset 0 0 0 1.5px var(--color-petrol-3),
+      0 0 0 4px rgb(29 78 88 / 0.1);
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-medium text-ink-soft;
+  }
+  .num {
+    font-family: var(--font-display);
+    font-feature-settings: 'tnum';
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Entrada orquestada: una sola secuencia al cargar cada vista */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+.rise {
+  animation: rise 0.9s var(--ease-spring) both;
+}
+.rise-1 { animation-delay: 60ms; }
+.rise-2 { animation-delay: 120ms; }
+.rise-3 { animation-delay: 180ms; }
+.rise-4 { animation-delay: 240ms; }
+.rise-5 { animation-delay: 300ms; }
+
+@keyframes stamp {
+  0% { opacity: 0; transform: scale(1.6) rotate(-14deg); }
+  60% { opacity: 1; transform: scale(0.94) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+.stamp {
+  animation: stamp 0.7s var(--ease-spring) both;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(245 179 0 / 0.55); }
+  50% { box-shadow: 0 0 0 7px rgb(245 179 0 / 0); }
+}
+.pulse-dot { animation: pulse-dot 2.2s var(--ease-out-soft) infinite; }
+
+/* Textura de grano fija, sin coste de repintado al desplazar */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Documento del informe: hoja tipo carta */
+.doc {
+  color: #1a2a2f;
+}
+.doc h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  color: var(--color-petrol);
+}
+.doc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.doc th {
+  text-align: left;
+  font-weight: 600;
+  background: #eef3f3;
+  color: var(--color-petrol);
+  padding: 7px 10px;
+}
+.doc td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #e4eaeb;
+}
+.doc .caption {
+  font-size: 11.5px;
+  color: #5d7076;
+  margin-top: 6px;
+}
+
+.print-only { display: none; }
+
+@media print {
+  @page { size: letter; margin: 16mm 14mm; }
+  body { background: white !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .doc-page { box-shadow: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+  .doc-break { break-before: page; }
+  .grain::after { display: none; }
+}
+
+/* Iconos de trazo fino */
+.lucide { stroke-width: 1.5px; }
